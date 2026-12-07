@@ -7,10 +7,12 @@ import '../services/audio_player_controller.dart';
 
 class PlayerScreen extends StatefulWidget {
   final AudioPlayerController controller;
+  final bool isWebLandscape;
 
   const PlayerScreen({
     super.key,
     required this.controller,
+    this.isWebLandscape = false,
   });
 
   @override
@@ -72,7 +74,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: kIsWeb
+      // Desktop web landscape hides the redundant inner AppBar since WebsiteHeader provides it.
+      appBar: widget.isWebLandscape
+          ? null
+          : kIsWeb
           // Web: Use standard AppBar with proper height constraints.
           // The custom PreferredSize+Container+SafeArea approach causes
           // infinite height on web where SafeArea has no system insets.
@@ -196,123 +201,206 @@ class _PlayerScreenState extends State<PlayerScreen> {
           ),
         ),
         child: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final availableHeight = constraints.maxHeight;
-                  final isCompact = availableHeight < 680;
-                  final isVeryCompact = availableHeight < 560;
+          child: widget.isWebLandscape
+              ? _buildWebLandscapeBody()
+              : Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final availableHeight = constraints.maxHeight;
+                        final isCompact = availableHeight < 680;
+                        final isVeryCompact = availableHeight < 560;
 
-                  // Responsively scale the chakra artwork so controls always fit comfortably
-                  final chakraSize = isVeryCompact
-                      ? 150.0
-                      : isCompact
-                          ? (availableHeight * 0.28).clamp(160.0, 220.0)
-                          : 260.0;
+                        // Responsively scale the chakra artwork so controls always fit comfortably
+                        final chakraSize = isVeryCompact
+                            ? 150.0
+                            : isCompact
+                                ? (availableHeight * 0.28).clamp(160.0, 220.0)
+                                : 260.0;
 
-                  final vSpacing = isVeryCompact
-                      ? 4.0
-                      : isCompact
-                          ? 8.0
-                          : 16.0;
+                        final vSpacing = isVeryCompact
+                            ? 4.0
+                            : isCompact
+                                ? 8.0
+                                : 16.0;
 
-                  final content = Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      SizedBox(height: vSpacing * 0.5),
-                      // 1. Unified Divine Chakra Artwork Seeker
-                      _DivineChakraSeekControl(
-                        size: chakraSize,
-                        imagePath: 'assets/artwork.png',
-                        isPlaying: _controller.isPlaying,
-                        position: _dragPosition != null
-                            ? Duration(milliseconds: _dragPosition!.round())
-                            : _controller.position,
-                        duration: _controller.duration,
-                        onChanged: (duration) {
-                          if (_controller.isInitialized &&
-                              !_controller.isLoading) {
-                            setState(() {
-                              _dragPosition =
-                                  duration.inMilliseconds.toDouble();
-                            });
-                          }
-                        },
-                        onChangeEnd: (duration) {
-                          if (_controller.isInitialized &&
-                              !_controller.isLoading) {
-                            _controller.seek(duration);
-                            setState(() {
-                              _dragPosition = null;
-                            });
-                          }
-                        },
-                      ),
+                        final content = Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            SizedBox(height: vSpacing * 0.5),
+                            // 1. Unified Divine Chakra Artwork Seeker
+                            _buildChakraSeekControl(chakraSize),
 
-                      SizedBox(height: vSpacing),
+                            SizedBox(height: vSpacing),
 
-                      // 2. Horizontal seek slider & synchronized time indicators
-                      _buildSliderSection(),
+                            // 2. Horizontal seek slider & synchronized time indicators
+                            _buildSliderSection(),
 
-                      SizedBox(height: vSpacing),
+                            SizedBox(height: vSpacing),
 
-                      // 3. Devotional Media Controls Console Card
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: isVeryCompact ? 8 : 14,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.75),
-                          borderRadius: BorderRadius.circular(28),
-                          border: Border.all(
-                            color: const Color(0xFFFFE082),
-                            width: 1.2,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.orange.withValues(alpha: 0.10),
-                              blurRadius: 16,
-                              offset: const Offset(0, 5),
-                            ),
+                            // 3. Devotional Media Controls Console Card
+                            _buildControlsConsole(isVeryCompact: isVeryCompact),
+
+                            SizedBox(height: vSpacing),
+
+                            // 4. Dedicated Devotional Utility Toolbar (Speed, Timer, Loop)
+                            _buildBottomUtilityBar(),
+                            SizedBox(height: vSpacing * 0.5),
                           ],
-                        ),
-                        child: _buildPlaybackControls(),
-                      ),
+                        );
 
-                      SizedBox(height: vSpacing),
-
-                      // 4. Dedicated Devotional Utility Toolbar (Speed, Timer, Loop)
-                      _buildBottomUtilityBar(),
-                      SizedBox(height: vSpacing * 0.5),
-                    ],
-                  );
-
-                  // If the screen height is plenty (like normal portrait mobile), let spaceEvenly fill height.
-                  // If screen height is constrained (desktop/laptop/landscape), SingleChildScrollView prevents any clipping.
-                  return SingleChildScrollView(
-                    physics: const ClampingScrollPhysics(),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: availableHeight,
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: isCompact ? 4 : 8,
-                        ),
-                        child: content,
-                      ),
+                        // If the screen height is plenty (like normal portrait mobile), let spaceEvenly fill height.
+                        // If screen height is constrained (desktop/laptop/landscape), SingleChildScrollView prevents any clipping.
+                        return SingleChildScrollView(
+                          physics: const ClampingScrollPhysics(),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: availableHeight,
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: isCompact ? 4 : 8,
+                              ),
+                              child: content,
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
-            ),
-          ),
+                  ),
+                ),
         ),
       ),
+    );
+  }
+
+  Widget _buildChakraSeekControl(double chakraSize) {
+    return _DivineChakraSeekControl(
+      size: chakraSize,
+      imagePath: 'assets/artwork.png',
+      isPlaying: _controller.isPlaying,
+      position: _dragPosition != null
+          ? Duration(milliseconds: _dragPosition!.round())
+          : _controller.position,
+      duration: _controller.duration,
+      onChanged: (duration) {
+        if (_controller.isInitialized && !_controller.isLoading) {
+          setState(() {
+            _dragPosition = duration.inMilliseconds.toDouble();
+          });
+        }
+      },
+      onChangeEnd: (duration) {
+        if (_controller.isInitialized && !_controller.isLoading) {
+          _controller.seek(duration);
+          setState(() {
+            _dragPosition = null;
+          });
+        }
+      },
+    );
+  }
+
+  Widget _buildControlsConsole({required bool isVeryCompact}) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: 14,
+        vertical: isVeryCompact ? 8 : 14,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.75),
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(
+          color: const Color(0xFFFFE082),
+          width: 1.2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.orange.withValues(alpha: 0.10),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: _buildPlaybackControls(),
+    );
+  }
+
+  Widget _buildWebLandscapeBody() {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final chakraSize = (constraints.maxHeight * 0.72).clamp(240.0, 380.0);
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Left column: Full-clarity Sudarshana Chakra artwork
+              Expanded(
+                flex: 5,
+                child: Center(
+                  child: _buildChakraSeekControl(chakraSize),
+                ),
+              ),
+              const SizedBox(width: 36),
+              // Right column: Title, slider, controls, and utility bar
+              Expanded(
+                flex: 6,
+                child: Center(
+                  child: SingleChildScrollView(
+                    physics: const ClampingScrollPhysics(),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Text(
+                          'TELUGU DEVOTIONAL RECITATION',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.5,
+                            color: Color(0xFFB71C1C),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Bhagavad Gita',
+                          style: TextStyle(
+                            fontFamily: 'Lora',
+                            fontFamilyFallback: ['Georgia', 'serif'],
+                            fontSize: 32,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF2C1A1D),
+                            height: 1.15,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          'Sri Ghantasala Venkateswara Rao • ~73 min',
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF6D4C41),
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        _buildSliderSection(),
+                        const SizedBox(height: 18),
+                        _buildControlsConsole(isVeryCompact: false),
+                        const SizedBox(height: 18),
+                        _buildBottomUtilityBar(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 

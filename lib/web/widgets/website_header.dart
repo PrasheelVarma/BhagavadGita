@@ -268,20 +268,10 @@ class _NavLinkState extends State<_NavLink> {
                   ),
                   if (widget.showPlayingDot) ...[
                     const SizedBox(width: 6),
-                    Container(
-                      width: 7,
-                      height: 7,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: GitaColors.crimson,
-                        boxShadow: [
-                          BoxShadow(
-                            color: GitaColors.amber.withValues(alpha: 0.65),
-                            blurRadius: 5,
-                            spreadRadius: 1,
-                          ),
-                        ],
-                      ),
+                    const Icon(
+                      Icons.graphic_eq_rounded,
+                      size: 16,
+                      color: GitaColors.crimson,
                     ),
                   ],
                 ],

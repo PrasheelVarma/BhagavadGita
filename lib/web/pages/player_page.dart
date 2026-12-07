@@ -22,6 +22,7 @@ class PlayerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final isWide = screenWidth > GitaLayout.mobileBreakpoint;
+    final isDesktopLandscape = screenWidth > GitaLayout.tabletBreakpoint;
 
     final playerContent = !isWide
         ? PlayerScreen(controller: controller)
@@ -35,43 +36,98 @@ class PlayerPage extends StatelessWidget {
                 end: Alignment.bottomCenter,
               ),
             ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 460),
-                child: ListenableBuilder(
-                  listenable: controller,
-                  builder: (context, child) {
-                    final isPlaying = controller.isPlaying;
-                    return AnimatedContainer(
-                      duration: const Duration(milliseconds: 350),
+            child: ListenableBuilder(
+              listenable: controller,
+              builder: (context, child) {
+                final isPlaying = controller.isPlaying;
+                return Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Subtle radial saffron-gold aura behind the player card
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 450),
                       curve: Curves.easeOut,
-                      margin: const EdgeInsets.symmetric(vertical: 16),
+                      width: 620,
+                      height: 620,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: isPlaying
-                              ? GitaColors.antiqueGold.withValues(alpha: 0.85)
-                              : GitaColors.surfaceBorder,
-                          width: 1.4,
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            GitaColors.amber
+                                .withValues(alpha: isPlaying ? 0.18 : 0.08),
+                            GitaColors.crimson
+                                .withValues(alpha: isPlaying ? 0.06 : 0.02),
+                            Colors.transparent,
+                          ],
+                          stops: const [0.35, 0.7, 1.0],
                         ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: isPlaying
-                                ? GitaColors.amber.withValues(alpha: 0.16)
-                                : GitaColors.darkBg.withValues(alpha: 0.08),
-                            blurRadius: isPlaying ? 38 : 28,
-                            spreadRadius: isPlaying ? 2 : 0,
-                            offset: const Offset(0, 8),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 16,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: isDesktopLandscape ? 1040 : 460,
+                                maxHeight: isDesktopLandscape ? 600 : 740,
+                              ),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 350),
+                                curve: Curves.easeOut,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(22),
+                                  border: Border.all(
+                                    color: isPlaying
+                                        ? GitaColors.antiqueGold
+                                        : const Color(0xFFC4AF8C),
+                                    width: 2.0,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: GitaColors.darkBg
+                                          .withValues(alpha: isPlaying ? 0.16 : 0.12),
+                                      blurRadius: isPlaying ? 36 : 26,
+                                      offset: const Offset(0, 10),
+                                    ),
+                                    if (isPlaying)
+                                      BoxShadow(
+                                        color: GitaColors.amber
+                                            .withValues(alpha: 0.18),
+                                        blurRadius: 28,
+                                        spreadRadius: 2,
+                                      ),
+                                  ],
+                                ),
+                                child: child,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'Space  Play / Pause   •   ← / →  Skip 10s',
+                            style: GitaTextStyles.caption.copyWith(
+                              fontSize: 12.5,
+                              color: GitaColors.textLight,
+                              letterSpacing: 0.3,
+                            ),
                           ),
                         ],
                       ),
-                      child: child,
-                    );
-                  },
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: PlayerScreen(controller: controller),
-                  ),
+                    ),
+                  ],
+                );
+              },
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: PlayerScreen(
+                  controller: controller,
+                  isWebLandscape: isDesktopLandscape,
                 ),
               ),
             ),
