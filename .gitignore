@@ -46,3 +46,12 @@ app.*.map.json
 
 # Kotlin compiler temporary files
 *.salive
+
+# Cloudflare Wrangler local cache/state
+.wrangler/
+node_modules/
+
+# Android release signing keys (never commit)
+*.jks
+*.keystore
+key.properties
