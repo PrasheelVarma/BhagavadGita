@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update with your final hosted domain after deployment:
+# Sitemap: https://your-domain.com/sitemap.xml

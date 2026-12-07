@@ -5,6 +5,7 @@ import '../theme.dart';
 /// Clean, dignified sticky navigation header for the Bhagavad Gita website.
 class WebsiteHeader extends StatelessWidget {
   final String currentRoute;
+  final bool isAudioPlaying;
   final VoidCallback onNavigateHome;
   final VoidCallback onNavigatePlayer;
   final VoidCallback onNavigateAbout;
@@ -13,6 +14,7 @@ class WebsiteHeader extends StatelessWidget {
   const WebsiteHeader({
     super.key,
     required this.currentRoute,
+    this.isAudioPlaying = false,
     required this.onNavigateHome,
     required this.onNavigatePlayer,
     required this.onNavigateAbout,
@@ -141,6 +143,7 @@ class WebsiteHeader extends StatelessWidget {
         _NavLink(
           label: 'Player',
           isActive: currentRoute == '/player',
+          showPlayingDot: isAudioPlaying,
           onTap: onNavigatePlayer,
         ),
         const SizedBox(width: 34),
@@ -216,11 +219,13 @@ class WebsiteHeader extends StatelessWidget {
 class _NavLink extends StatefulWidget {
   final String label;
   final bool isActive;
+  final bool showPlayingDot;
   final VoidCallback onTap;
 
   const _NavLink({
     required this.label,
     required this.isActive,
+    this.showPlayingDot = false,
     required this.onTap,
   });
 
@@ -247,16 +252,39 @@ class _NavLinkState extends State<_NavLink> {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                widget.label,
-                style: GitaTextStyles.navLink.copyWith(
-                  color: widget.isActive
-                      ? GitaColors.crimson
-                      : _isHovered
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.label,
+                    style: GitaTextStyles.navLink.copyWith(
+                      color: widget.isActive
                           ? GitaColors.crimson
-                          : GitaColors.textDark,
-                  fontWeight: widget.isActive ? FontWeight.w700 : FontWeight.w500,
-                ),
+                          : _isHovered
+                              ? GitaColors.crimson
+                              : GitaColors.textDark,
+                      fontWeight: widget.isActive ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                  ),
+                  if (widget.showPlayingDot) ...[
+                    const SizedBox(width: 6),
+                    Container(
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: GitaColors.crimson,
+                        boxShadow: [
+                          BoxShadow(
+                            color: GitaColors.amber.withValues(alpha: 0.65),
+                            blurRadius: 5,
+                            spreadRadius: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
               ),
               const SizedBox(height: 4),
               AnimatedContainer(

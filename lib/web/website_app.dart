@@ -70,16 +70,30 @@ class _WebsiteAppState extends State<WebsiteApp> {
       body: Column(
         children: [
           // Sticky header — shown across all pages
-          WebsiteHeader(
-            currentRoute: _currentRoute,
-            onNavigateHome: () => _navigateTo('/'),
-            onNavigatePlayer: () => _navigateTo('/player'),
-            onNavigateAbout: () => _navigateTo('/about'),
-            onNavigateContact: () => _navigateTo('/contact'),
+          ListenableBuilder(
+            listenable: _playerController,
+            builder: (context, _) {
+              return WebsiteHeader(
+                currentRoute: _currentRoute,
+                isAudioPlaying: _playerController.isPlaying,
+                onNavigateHome: () => _navigateTo('/'),
+                onNavigatePlayer: () => _navigateTo('/player'),
+                onNavigateAbout: () => _navigateTo('/about'),
+                onNavigateContact: () => _navigateTo('/contact'),
+              );
+            },
           ),
-          // Page content
+          // Page content with gentle fade transition
           Expanded(
-            child: _buildCurrentPage(isPlayerPage),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 240),
+              switchInCurve: Curves.easeOut,
+              switchOutCurve: Curves.easeIn,
+              child: KeyedSubtree(
+                key: ValueKey(_currentRoute),
+                child: _buildCurrentPage(isPlayerPage),
+              ),
+            ),
           ),
         ],
       ),

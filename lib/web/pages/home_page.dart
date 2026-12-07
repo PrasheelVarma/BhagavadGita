@@ -644,29 +644,48 @@ class _FeatureItem {
   });
 }
 
-class _FeatureCard extends StatelessWidget {
+class _FeatureCard extends StatefulWidget {
   final _FeatureItem feature;
 
   const _FeatureCard({required this.feature});
 
   @override
+  State<_FeatureCard> createState() => _FeatureCardState();
+}
+
+class _FeatureCardState extends State<_FeatureCard> {
+  bool _isHovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(26),
-      decoration: BoxDecoration(
-        color: GitaColors.pureWhite,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: GitaColors.surfaceBorder, width: 1.2),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 16,
-            offset: const Offset(0, 4),
+    final feature = widget.feature;
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+        transform: Matrix4.translationValues(0, _isHovered ? -2 : 0, 0),
+        padding: const EdgeInsets.all(26),
+        decoration: BoxDecoration(
+          color: GitaColors.surfaceCard,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: _isHovered
+                ? GitaColors.antiqueGold.withValues(alpha: 0.75)
+                : GitaColors.surfaceBorder,
+            width: 1.2,
           ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+          boxShadow: [
+            BoxShadow(
+              color: GitaColors.darkBg.withValues(alpha: _isHovered ? 0.08 : 0.03),
+              blurRadius: _isHovered ? 22 : 14,
+              offset: Offset(0, _isHovered ? 6 : 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             width: 44,
@@ -702,6 +721,7 @@ class _FeatureCard extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }
