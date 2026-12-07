@@ -31,12 +31,16 @@ class AboutPage extends StatelessWidget {
   Widget _buildPageHeader(bool isMobile, double screenWidth) {
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        color: GitaColors.ivory,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [GitaColors.parchment, GitaColors.sandalwood],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
         border: Border(
           bottom: BorderSide(
-            color: GitaColors.surfaceBorder,
-            width: 1,
+            color: GitaColors.antiqueGold.withValues(alpha: 0.45),
+            width: 1.2,
           ),
         ),
       ),
@@ -45,32 +49,32 @@ class AboutPage extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: GitaLayout.maxContentWidth),
           child: Padding(
             padding: GitaLayout.responsivePadding(screenWidth).copyWith(
-              top: isMobile ? 36 : 52,
-              bottom: isMobile ? 32 : 44,
+              top: isMobile ? 28 : 40,
+              bottom: isMobile ? 24 : 36,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'ABOUT THE PROJECT',
+                  'HERITAGE & ARCHITECTURE',
                   style: GitaTextStyles.eyebrow,
                 ),
                 const SizedBox(height: 10),
                 Text(
                   'About This Project',
                   style: GitaTextStyles.sectionHeading.copyWith(
-                    fontSize: isMobile ? 26 : 34,
+                    fontSize: isMobile ? 28 : 40,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 680),
+                  constraints: const BoxConstraints(maxWidth: 820),
                   child: Text(
                     'Purpose, platform architecture, scriptural context, and cultural attribution for the Bhagavad Gita player.',
                     style: TextStyle(
-                      fontSize: isMobile ? 14.5 : 16,
+                      fontSize: isMobile ? 15 : 17.5,
                       color: GitaColors.textMedium,
-                      height: 1.5,
+                      height: 1.55,
                     ),
                   ),
                 ),
@@ -85,20 +89,18 @@ class AboutPage extends StatelessWidget {
   Widget _buildContent(bool isMobile, double screenWidth) {
     return Container(
       width: double.infinity,
-      color: GitaColors.cream,
+      color: GitaColors.parchment,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: GitaLayout.maxContentWidth),
           child: Padding(
             padding: GitaLayout.responsivePadding(screenWidth).copyWith(
-              top: 40,
-              bottom: isMobile ? 48 : 64,
+              top: 44,
+              bottom: isMobile ? 48 : 72,
             ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 780),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                   // 1. The Recording Section
                   _buildSection(
                     title: 'The Telugu Rendition',
@@ -257,7 +259,6 @@ class AboutPage extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
           ),
         ),
       ),
@@ -274,7 +275,7 @@ class AboutPage extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            fontSize: 21,
+            fontSize: 24,
             fontWeight: FontWeight.w700,
             color: GitaColors.textDark,
           ),
@@ -298,7 +299,7 @@ class AboutPage extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: GitaColors.surfaceCard,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: GitaColors.surfaceBorder, width: 1.2),
         boxShadow: [
@@ -316,8 +317,8 @@ class AboutPage extends StatelessWidget {
             // Table Header on desktop
             if (!isMobile)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                color: GitaColors.warmWhite,
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                color: GitaColors.sandalwood,
                 child: const Row(
                   children: [
                     SizedBox(
@@ -388,7 +389,7 @@ class AboutPage extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: GitaColors.surfaceCard,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: GitaColors.surfaceBorder,
@@ -450,7 +451,7 @@ class AboutPage extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: GitaColors.warmWhite,
+        color: GitaColors.ivory,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: GitaColors.surfaceBorder,
@@ -755,9 +756,9 @@ class _Paragraph extends StatelessWidget {
       child: Text(
         text,
         style: const TextStyle(
-          fontSize: 15,
+          fontSize: 16,
           color: GitaColors.textMedium,
-          height: 1.6,
+          height: 1.65,
         ),
       ),
     );
@@ -790,9 +791,9 @@ class _BulletPoint extends StatelessWidget {
             child: RichText(
               text: TextSpan(
                 style: const TextStyle(
-                  fontSize: 14.5,
+                  fontSize: 15.5,
                   color: GitaColors.textMedium,
-                  height: 1.55,
+                  height: 1.6,
                 ),
                 children: [
                   TextSpan(
