@@ -211,15 +211,21 @@ class AboutPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 36),
 
-                  // 7. Code Usage & Repository
+                  // 7. Copyright & Repository Usage
                   _buildSection(
-                    title: 'Repository & Code Usage',
+                    title: 'Copyright & Repository Usage',
                     children: [
                       const _Paragraph(
-                        'This repository is publicly available for viewing and reference. Proposals, '
-                        'bug reports, and contributions may be submitted via GitHub issues or pull requests. '
-                        'No license is granted for general reuse, modification, or independent redistribution '
-                        'of the project source code.',
+                        'Copyright © 2026 PrasheelVarma. All rights reserved, except where otherwise noted. '
+                        'This repository is publicly available for viewing and reference. No license is granted '
+                        'to copy, modify, redistribute, republish, or commercially use the project\'s original source code '
+                        'or other original materials without prior written permission from the respective rights holders.',
+                      ),
+                      const SizedBox(height: 10),
+                      const _Paragraph(
+                        'You are welcome to explore the project, report issues, and suggest improvements. '
+                        'Public availability does not imply permission to reuse or redistribute its contents. '
+                        'Third-party dependencies and media remain subject to their respective licenses and rights.',
                       ),
                       const SizedBox(height: 12),
                       MouseRegion(

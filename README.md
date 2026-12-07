@@ -164,9 +164,12 @@ The maintainer does not claim ownership of the audio recording. Full credit is g
 
 ---
 
-## 📜 Code Usage
+## 📜 Copyright and Usage
 
-This repository is publicly available for viewing and reference.
+Copyright © 2026 PrasheelVarma. All rights reserved, except where otherwise noted.
 
-- **Usage Restrictions:** No license is granted for general reuse, modification, redistribution, or independent re-publication of this project's source code.
-- **Contributions:** If you would like to help improve or develop this application, you are welcome to contribute directly to this repository. Proposals, bug fixes, and improvements can be submitted via issues or pull requests, subject to maintainer review and approval.
+This repository is publicly available for viewing and reference. No license is granted to copy, modify, redistribute, republish, or commercially use the project's original source code or other original materials without prior written permission from the respective rights holders.
+
+You are welcome to explore the project, report issues, and suggest improvements. Public availability does not imply permission to reuse or redistribute its contents.
+
+Third-party dependencies and media remain subject to their respective licenses and rights.

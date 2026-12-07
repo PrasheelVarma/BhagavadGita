@@ -226,7 +226,7 @@ class ContactPage extends StatelessWidget {
                         ),
                         SizedBox(height: 10),
                         Text(
-                          'Code contributions may be proposed through GitHub pull requests. Note that this repository is available for public reference; independent commercial redistribution or re-publication is not permitted.',
+                          'Code contributions may be proposed through GitHub pull requests. Note that this repository is available for public viewing and reference; no license is granted to copy, modify, redistribute, republish, or commercially use the project\'s original materials without prior permission.',
                           style: TextStyle(
                             fontSize: 14,
                             color: GitaColors.textMedium,
