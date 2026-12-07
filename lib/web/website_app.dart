@@ -66,7 +66,7 @@ class _WebsiteAppState extends State<WebsiteApp> {
     final isPlayerPage = _currentRoute == '/player';
 
     return Scaffold(
-      backgroundColor: GitaColors.pureWhite,
+      backgroundColor: GitaColors.parchment,
       body: Column(
         children: [
           // Sticky header — shown across all pages

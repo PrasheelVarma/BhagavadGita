@@ -26,18 +26,29 @@ class WebsiteHeader extends StatelessWidget {
 
     return Container(
       height: GitaLayout.headerHeight,
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [GitaColors.linen, GitaColors.sandalwood],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
         border: Border(
           bottom: BorderSide(
-            color: GitaColors.surfaceBorder,
-            width: 1,
+            color: GitaColors.antiqueGold.withValues(alpha: 0.55),
+            width: 1.5,
           ),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: GitaColors.darkBg.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: GitaLayout.maxContentWidth),
+          constraints: const BoxConstraints(maxWidth: GitaLayout.headerMaxWidth),
           child: Padding(
             padding: GitaLayout.responsivePadding(screenWidth),
             child: Row(
@@ -67,13 +78,17 @@ class WebsiteHeader extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 38,
-              height: 38,
-              decoration: const BoxDecoration(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: GitaColors.crimson,
+                border: Border.all(
+                  color: GitaColors.antiqueGold.withValues(alpha: 0.75),
+                  width: 1.4,
+                ),
               ),
-              padding: const EdgeInsets.all(3),
+              padding: const EdgeInsets.all(4),
               child: Image.asset(
                 'assets/img2.png',
                 fit: BoxFit.contain,
@@ -88,7 +103,7 @@ class WebsiteHeader extends StatelessWidget {
                 const Text(
                   'Bhagavad Gita',
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 19,
                     fontWeight: FontWeight.w700,
                     color: GitaColors.crimson,
                     letterSpacing: 0.2,
@@ -97,7 +112,7 @@ class WebsiteHeader extends StatelessWidget {
                 Text(
                   'Telugu • Sri Ghantasala',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12.5,
                     fontWeight: FontWeight.w500,
                     color: GitaColors.textLight.withValues(alpha: 0.9),
                     letterSpacing: 0.2,
@@ -120,19 +135,19 @@ class WebsiteHeader extends StatelessWidget {
           isActive: currentRoute == '/',
           onTap: onNavigateHome,
         ),
-        const SizedBox(width: 28),
+        const SizedBox(width: 34),
         _NavLink(
           label: 'Player',
           isActive: currentRoute == '/player',
           onTap: onNavigatePlayer,
         ),
-        const SizedBox(width: 28),
+        const SizedBox(width: 34),
         _NavLink(
           label: 'About',
           isActive: currentRoute == '/about',
           onTap: onNavigateAbout,
         ),
-        const SizedBox(width: 28),
+        const SizedBox(width: 34),
         _NavLink(
           label: 'Contact',
           isActive: currentRoute == '/contact',
@@ -146,8 +161,14 @@ class WebsiteHeader extends StatelessWidget {
     return PopupMenuButton<String>(
       icon: const Icon(Icons.menu_rounded, color: GitaColors.textDark, size: 24),
       offset: const Offset(0, GitaLayout.headerHeight - 8),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: BorderSide(
+          color: GitaColors.antiqueGold.withValues(alpha: 0.4),
+          width: 1,
+        ),
+      ),
+      color: GitaColors.parchment,
       elevation: 4,
       onSelected: (value) {
         switch (value) {
@@ -240,7 +261,7 @@ class _NavLinkState extends State<_NavLink> {
                 duration: const Duration(milliseconds: 160),
                 curve: Curves.easeOut,
                 height: 2,
-                width: showUnderline ? 18 : 0,
+                width: showUnderline ? 22 : 0,
                 decoration: BoxDecoration(
                   color: GitaColors.crimson,
                   borderRadius: BorderRadius.circular(1),

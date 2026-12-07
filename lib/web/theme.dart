@@ -17,11 +17,14 @@ abstract final class GitaColors {
   static const goldAccent = Color(0xFFC59B27);
   static const peach = Color(0xFFE5DFD5);
 
-  // Warm backgrounds & surfaces (Editorial architectural neutrals, eliminating orange/peach cast)
-  static const ivory = Color(0xFFFAF8F5);
-  static const cream = Color(0xFFF2EFE8);
-  static const linen = Color(0xFFF7F5F0);
-  static const warmWhite = Color(0xFFFAF9F6);
+  // Warm backgrounds & surfaces (Temple-inspired sandalwood & parchment neutrals)
+  static const ivory = Color(0xFFF7EFE0);
+  static const parchment = Color(0xFFF3E9D6);
+  static const sandalwood = Color(0xFFE9DBC2);
+  static const sandalwoodDeep = Color(0xFFDECBA9);
+  static const cream = Color(0xFFEDE1CA);
+  static const linen = Color(0xFFEFE4CE);
+  static const warmWhite = Color(0xFFF8F2E4);
   static const pureWhite = Color(0xFFFFFFFF);
 
   // Dark backgrounds & cards
@@ -35,10 +38,10 @@ abstract final class GitaColors {
   static const textOnDark = Color(0xFFFFF9EE);
 
   // Borders & Dividers
-  static const surfaceBorder = Color(0xFFE5DFD5);
-  static const borderLight = Color(0xFFECE7DF);
-  static const surfaceCard = Color(0xFFFFFFFF);
-  static const surfaceSubtle = Color(0xFFF2EFE8);
+  static const surfaceBorder = Color(0xFFD6C5A7);
+  static const borderLight = Color(0xFFE3D5BC);
+  static const surfaceCard = Color(0xFFFDF9F0);
+  static const surfaceSubtle = Color(0xFFEDE1CA);
 
   // Status indicators
   static const statusActive = Color(0xFF2E7D32);
@@ -101,9 +104,9 @@ abstract final class GitaTextStyles {
 
   static const navLink = TextStyle(
     fontFamily: _baseFont,
-    fontSize: 14.5,
+    fontSize: 16,
     fontWeight: FontWeight.w600,
-    letterSpacing: 0.2,
+    letterSpacing: 0.25,
   );
 
   static const buttonLabel = TextStyle(
@@ -116,8 +119,9 @@ abstract final class GitaTextStyles {
 
 /// Responsive layout constants.
 abstract final class GitaLayout {
-  static const double maxContentWidth = 1080.0;
-  static const double headerHeight = 64.0;
+  static const double maxContentWidth = 1240.0;
+  static const double headerMaxWidth = 1400.0;
+  static const double headerHeight = 76.0;
   static const double mobileBreakpoint = 600.0;
   static const double tabletBreakpoint = 900.0;
 
@@ -125,9 +129,9 @@ abstract final class GitaLayout {
 
   static EdgeInsets responsivePadding(double screenWidth) {
     if (screenWidth > tabletBreakpoint) {
-      return const EdgeInsets.symmetric(horizontal: 48);
+      return const EdgeInsets.symmetric(horizontal: 36);
     } else if (screenWidth > mobileBreakpoint) {
-      return const EdgeInsets.symmetric(horizontal: 32);
+      return const EdgeInsets.symmetric(horizontal: 28);
     }
     return const EdgeInsets.symmetric(horizontal: 20);
   }

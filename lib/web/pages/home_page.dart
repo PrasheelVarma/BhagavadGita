@@ -65,14 +65,23 @@ class _HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewportHeight = MediaQuery.of(context).size.height;
+    final minHeroHeight =
+        (viewportHeight - GitaLayout.headerHeight).clamp(0.0, double.infinity);
+
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        color: GitaColors.ivory,
+      constraints: BoxConstraints(minHeight: minHeroHeight),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [GitaColors.parchment, GitaColors.sandalwood],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
         border: Border(
           bottom: BorderSide(
-            color: GitaColors.surfaceBorder,
-            width: 1,
+            color: GitaColors.antiqueGold.withValues(alpha: 0.45),
+            width: 1.2,
           ),
         ),
       ),
@@ -81,8 +90,8 @@ class _HeroSection extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: GitaLayout.maxContentWidth),
           child: Padding(
             padding: GitaLayout.responsivePadding(screenWidth).copyWith(
-              top: _isMobile ? 36 : 64,
-              bottom: _isMobile ? 40 : 68,
+              top: _isMobile ? 36 : 48,
+              bottom: _isMobile ? 40 : 48,
             ),
             child: _isWide ? _buildWideLayout() : _buildNarrowLayout(),
           ),
@@ -135,7 +144,7 @@ class _HeroSection extends StatelessWidget {
         Text(
           'Bhagavad Gita',
           style: GitaTextStyles.heroHeadline.copyWith(
-            fontSize: _isMobile ? 36 : 48,
+            fontSize: _isMobile ? 36 : (_isWide ? 54 : 46),
           ),
           textAlign: centered ? TextAlign.center : TextAlign.left,
         ),
@@ -206,7 +215,7 @@ class _HeroSection extends StatelessWidget {
   }
 
   Widget _buildArtworkFrame() {
-    final artSize = _isMobile ? 220.0 : (_isWide ? 300.0 : 260.0);
+    final artSize = _isMobile ? 230.0 : (_isWide ? 370.0 : 280.0);
 
     return Center(
       child: SizedBox(
@@ -215,35 +224,31 @@ class _HeroSection extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            // Layered warm ambient lighting behind the artwork
+            // Soft warm radial aura behind the artwork
             Container(
-              width: artSize * 0.94,
-              height: artSize * 0.94,
+              width: artSize,
+              height: artSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: GitaColors.amber.withValues(alpha: 0.20),
-                    blurRadius: 42,
-                    spreadRadius: 4,
-                  ),
-                  BoxShadow(
-                    color: GitaColors.crimson.withValues(alpha: 0.12),
-                    blurRadius: 56,
-                    spreadRadius: 2,
-                  ),
-                ],
+                gradient: RadialGradient(
+                  colors: [
+                    GitaColors.amber.withValues(alpha: 0.24),
+                    GitaColors.crimson.withValues(alpha: 0.08),
+                    Colors.transparent,
+                  ],
+                  stops: const [0.45, 0.75, 1.0],
+                ),
               ),
             ),
             // Clean circular artwork with subtle elevation shadow
             Container(
-              width: artSize * 0.88,
-              height: artSize * 0.88,
+              width: artSize * 0.86,
+              height: artSize * 0.86,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.15),
+                    color: GitaColors.darkBg.withValues(alpha: 0.16),
                     blurRadius: 24,
                     offset: const Offset(0, 8),
                   ),
@@ -285,7 +290,7 @@ class _ListeningOptionsSection extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: GitaColors.pureWhite,
+        color: GitaColors.parchment,
         border: Border(
           bottom: BorderSide(
             color: GitaColors.surfaceBorder,
@@ -306,14 +311,14 @@ class _ListeningOptionsSection extends StatelessWidget {
               children: [
                 _SectionTitleBlock(
                   eyebrow: 'WAYS TO LISTEN',
-                  title: 'Web Player vs. Android App',
+                  title: 'Web & Android Editions',
                   subtitle:
-                      'Choose the Web Player for listening without installation, or download the Android app for offline playback and system media controls.',
+                      'Listen instantly in your browser with the Web Player, or download the Android app for offline playback and system media controls.',
                   isMobile: _isMobile,
                 ),
                 const SizedBox(height: 32),
 
-                // Side-by-side or stacked comparative cards
+                // Side-by-side (equal height) or stacked platform cards
                 if (_isMobile)
                   Column(
                     children: [
@@ -323,13 +328,15 @@ class _ListeningOptionsSection extends StatelessWidget {
                     ],
                   )
                 else
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: _buildWebCard()),
-                      const SizedBox(width: 28),
-                      Expanded(child: _buildAndroidCard()),
-                    ],
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: _buildWebCard()),
+                        const SizedBox(width: 28),
+                        Expanded(child: _buildAndroidCard()),
+                      ],
+                    ),
                   ),
               ],
             ),
@@ -398,7 +405,7 @@ class _ComparativeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: GitaColors.ivory,
+        color: GitaColors.surfaceCard,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: GitaColors.surfaceBorder, width: 1.2),
         boxShadow: [
@@ -411,91 +418,97 @@ class _ComparativeCard extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Header Row: Icon + Quiet Label
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: GitaColors.ivory,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: GitaColors.peach, width: 0.8),
-                ),
-                child: Icon(icon, color: GitaColors.crimson, size: 22),
-              ),
-              Text(
-                badge,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w500,
-                  color: GitaColors.textLight,
-                  letterSpacing: 0.1,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 18),
-
-          // Title & Subtitle
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w700,
-              color: GitaColors.textDark,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            subtitle,
-            style: const TextStyle(
-              fontSize: 13.5,
-              color: GitaColors.textLight,
-              height: 1.45,
-            ),
-          ),
-          const SizedBox(height: 18),
-
-          // Divider
-          Container(
-            height: 1,
-            color: GitaColors.borderLight,
-          ),
-          const SizedBox(height: 18),
-
-          // Bullet Points (4 core differences)
-          for (final point in points)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              // Header Row: Icon + Quiet Label
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
-                    margin: const EdgeInsets.only(top: 6, right: 10),
-                    child: const Icon(
-                      Icons.check_circle_rounded,
-                      size: 16,
-                      color: GitaColors.crimson,
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: GitaColors.ivory,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: GitaColors.peach, width: 0.8),
                     ),
+                    child: Icon(icon, color: GitaColors.crimson, size: 22),
                   ),
-                  Expanded(
-                    child: Text(
-                      point,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: GitaColors.textMedium,
-                        height: 1.5,
-                      ),
+                  Text(
+                    badge,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w500,
+                      color: GitaColors.textLight,
+                      letterSpacing: 0.1,
                     ),
                   ),
                 ],
               ),
-            ),
-          const SizedBox(height: 12),
+              const SizedBox(height: 18),
+
+              // Title & Subtitle
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  color: GitaColors.textDark,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                subtitle,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  color: GitaColors.textLight,
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 18),
+
+              // Divider
+              Container(
+                height: 1,
+                color: GitaColors.borderLight,
+              ),
+              const SizedBox(height: 18),
+
+              // Bullet Points (4 core highlights)
+              for (final point in points)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(top: 6, right: 10),
+                        child: const Icon(
+                          Icons.check_circle_rounded,
+                          size: 16,
+                          color: GitaColors.crimson,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          point,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: GitaColors.textMedium,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 12),
+            ],
+          ),
 
           // Action Link in crimson
           MouseRegion(

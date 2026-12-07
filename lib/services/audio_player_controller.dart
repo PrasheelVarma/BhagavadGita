@@ -225,13 +225,9 @@ class AudioPlayerController extends ChangeNotifier {
         _position = Duration.zero;
       }
 
+      // _audioPlayer.play() completes when playback pauses, stops, or finishes;
+      // _playerStateSubscription updates _state via playerStateStream.
       await _audioPlayer.play();
-
-      if (_isDisposed) {
-        return;
-      }
-
-      _setState(AudioPlaybackState.playing);
     } catch (error, stackTrace) {
       _handleOperationError('play', error, stackTrace);
     }
@@ -333,13 +329,9 @@ class AudioPlayerController extends ChangeNotifier {
 
       _position = Duration.zero;
 
+      // _audioPlayer.play() completes when playback pauses, stops, or finishes;
+      // _playerStateSubscription updates _state via playerStateStream.
       await _audioPlayer.play();
-
-      if (_isDisposed) {
-        return;
-      }
-
-      _setState(AudioPlaybackState.playing);
     } catch (error, stackTrace) {
       _handleOperationError('restart', error, stackTrace);
     }
