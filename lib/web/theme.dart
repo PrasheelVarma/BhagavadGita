@@ -51,22 +51,26 @@ abstract final class GitaColors {
 /// Reusable typography tokens for the website.
 abstract final class GitaTextStyles {
   static const _baseFont = 'Roboto';
+  static const displayFont = 'Lora';
+  static const displayFallback = ['Georgia', 'serif'];
 
   static const heroHeadline = TextStyle(
-    fontFamily: _baseFont,
+    fontFamily: displayFont,
+    fontFamilyFallback: displayFallback,
     fontSize: 44,
-    fontWeight: FontWeight.w800,
+    fontWeight: FontWeight.w700,
     color: GitaColors.textDark,
-    letterSpacing: -0.5,
-    height: 1.18,
+    letterSpacing: -0.4,
+    height: 1.16,
   );
 
   static const sectionHeading = TextStyle(
-    fontFamily: _baseFont,
+    fontFamily: displayFont,
+    fontFamilyFallback: displayFallback,
     fontSize: 28,
     fontWeight: FontWeight.w700,
     color: GitaColors.textDark,
-    letterSpacing: -0.3,
+    letterSpacing: -0.2,
     height: 1.25,
   );
 

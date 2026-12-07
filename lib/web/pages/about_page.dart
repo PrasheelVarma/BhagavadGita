@@ -275,7 +275,9 @@ class AboutPage extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            fontSize: 24,
+            fontFamily: GitaTextStyles.displayFont,
+            fontFamilyFallback: GitaTextStyles.displayFallback,
+            fontSize: 25,
             fontWeight: FontWeight.w700,
             color: GitaColors.textDark,
           ),

@@ -103,7 +103,9 @@ class WebsiteHeader extends StatelessWidget {
                 const Text(
                   'Bhagavad Gita',
                   style: TextStyle(
-                    fontSize: 19,
+                    fontFamily: GitaTextStyles.displayFont,
+                    fontFamilyFallback: GitaTextStyles.displayFallback,
+                    fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: GitaColors.crimson,
                     letterSpacing: 0.2,

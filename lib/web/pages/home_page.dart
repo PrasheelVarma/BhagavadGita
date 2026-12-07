@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
 import '../utils/url_launcher_helper.dart';
+import '../widgets/temple_divider.dart';
 
 /// Editorial, artwork-led Home page for the Bhagavad Gita audio player.
 /// Structures the experience into three purposeful sections:
@@ -31,12 +34,14 @@ class HomePage extends StatelessWidget {
           androidReleaseUrl: _androidReleaseUrl,
         ),
 
-        // 2. How to listen: Web Player vs Android App
+        // 2. How to listen: Web & Android Editions
         _ListeningOptionsSection(
           screenWidth: screenWidth,
           onOpenPlayer: onOpenPlayer,
           androidReleaseUrl: _androidReleaseUrl,
         ),
+
+        const TempleDivider(backgroundColor: GitaColors.parchment),
 
         // 3. Three meaningful listening features
         _ListeningFeaturesSection(screenWidth: screenWidth),
@@ -219,11 +224,16 @@ class _HeroSection extends StatelessWidget {
 
     return Center(
       child: SizedBox(
-        width: artSize,
-        height: artSize,
+        width: artSize * 1.12,
+        height: artSize * 1.12,
         child: Stack(
           alignment: Alignment.center,
           children: [
+            // Quiet sacred geometric mandala watermark behind the artwork
+            CustomPaint(
+              size: Size(artSize * 1.12, artSize * 1.12),
+              painter: const _SacredMandalaPainter(),
+            ),
             // Soft warm radial aura behind the artwork
             Container(
               width: artSize,
@@ -289,15 +299,7 @@ class _ListeningOptionsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        color: GitaColors.parchment,
-        border: Border(
-          bottom: BorderSide(
-            color: GitaColors.surfaceBorder,
-            width: 1,
-          ),
-        ),
-      ),
+      color: GitaColors.parchment,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: GitaLayout.maxContentWidth),
@@ -913,4 +915,58 @@ class _HeroSecondaryButtonState extends State<_HeroSecondaryButton> {
       ),
     );
   }
+}
+
+/// Subtle, low-opacity sacred concentric ring & 16-ray mandala watermark
+/// rendered behind the hero artwork for quiet temple-manuscript depth.
+class _SacredMandalaPainter extends CustomPainter {
+  const _SacredMandalaPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final outerR = size.width * 0.49;
+    final midR = size.width * 0.44;
+    final innerR = size.width * 0.40;
+
+    final ringPaint = Paint()
+      ..color = GitaColors.antiqueGold.withValues(alpha: 0.22)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0;
+
+    final faintRingPaint = Paint()
+      ..color = GitaColors.crimson.withValues(alpha: 0.08)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.8;
+
+    canvas.drawCircle(center, outerR, ringPaint);
+    canvas.drawCircle(center, midR, faintRingPaint);
+
+    final rayPaint = Paint()
+      ..color = GitaColors.antiqueGold.withValues(alpha: 0.20)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0;
+
+    final dotPaint = Paint()
+      ..color = GitaColors.crimson.withValues(alpha: 0.16)
+      ..style = PaintingStyle.fill;
+
+    const spokes = 16;
+    for (int i = 0; i < spokes; i++) {
+      final angle = (i * 2 * math.pi) / spokes;
+      final p1 = Offset(
+        center.dx + innerR * math.cos(angle),
+        center.dy + innerR * math.sin(angle),
+      );
+      final p2 = Offset(
+        center.dx + outerR * math.cos(angle),
+        center.dy + outerR * math.sin(angle),
+      );
+      canvas.drawLine(p1, p2, rayPaint);
+      canvas.drawCircle(p2, 1.8, dotPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
