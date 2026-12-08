@@ -23,7 +23,7 @@ The Bhagavad Gita Audio Player is engineered as a zero-dependency, distraction-f
         +---------------------------------+                     +---------------------------------+
         |      Android Native Target      |                     |        Web Client Target        |
         +---------------------------------+                     +---------------------------------+
-        | - Bundled Offline Asset (27MB)  |                     | - Responsive Web Presentation   |
+        | - Bundled Offline Asset (23MB)  |                     | - Responsive Web Presentation   |
         | - Foreground Audio Service      |                     | - Restrained Devotional Web UI  |
         | - Lockscreen & Notification     |                     | - Instant In-Browser Player     |
         | - Audio Session / Focus Mgmt    |                     | - Direct Listening & Downloads  |
@@ -56,7 +56,7 @@ BhagavadGita/
 │       └── res/                       # Icons, adaptive drawables, splash styles
 ├── assets/                            # Bundled media & static imagery
 │   ├── artwork.png                    # Album artwork (dial centerpiece)
-│   ├── audio.m4a                      # 73-min Ghantasala recitation (AAC, 27 MB)
+│   ├── audio.m4a                      # 73-min Ghantasala recitation (AAC, 23 MB)
 │   ├── img1.png / img2.png            # Visual elements & branding badges
 │   └── splash.png                     # Native launcher splash asset
 ├── docs/                              # Architecture, technical specs & guides

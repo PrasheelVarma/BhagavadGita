@@ -23,7 +23,7 @@ The application is built to provide an uninterrupted listening experience:
 |---|---|---|
 | **Installation** | Instant browser streaming (no installation) | Manual APK sideload / installation |
 | **Network Access** | Requires connection on page load | Offline; audio is bundled in the APK |
-| **Audio File Path** | Web asset stream | `assets/audio.m4a` (~27 MB) bundled locally |
+| **Audio File Path** | Web asset stream | `assets/audio.m4a` (~23 MB) bundled locally |
 | **Background Audio** | Dependent on browser tab lifecycle | Native Android foreground service (`just_audio_background`) |
 | **Lock-Screen Controls** | Basic browser media session | System lock-screen media controls & artwork |
 | **Notification Drawer** | Browser media notification | Native Android `MediaStyle` notification with seek |
@@ -39,7 +39,7 @@ The application is built to provide an uninterrupted listening experience:
 - **Vocalist & Commentary:** Sri Ghantasala Venkateswara Rao (1922–1974)
 - **Language:** Telugu with Sanskrit verses
 - **Duration:** Approximately 1 Hour, 13 Minutes
-- **Local Asset:** `assets/audio.m4a` (~27.0 MB)
+- **Local Asset:** `assets/audio.m4a` (~22.8 MB)
 - **Attribution & Rights:** Full credit is given to Sri Ghantasala Venkateswara Rao for his iconic recitation. The project maintainer does not claim ownership of the recording. The audio remains subject to the rights of its respective copyright owners.
 
 ---
@@ -48,7 +48,7 @@ The application is built to provide an uninterrupted listening experience:
 
 ### 4.1 Asset & Codec Details
 - **Container Format:** MPEG-4 Audio (`.m4a`)
-- **Asset Size:** ~27.0 MB bundled in `assets/audio.m4a`
+- **Asset Size:** ~22.8 MB bundled in `assets/audio.m4a`
 - **Track Duration:** ~73 minutes
 
 ### 4.2 Android Application

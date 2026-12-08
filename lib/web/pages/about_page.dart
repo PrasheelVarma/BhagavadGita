@@ -151,7 +151,7 @@ class AboutPage extends StatelessWidget {
                       const _BulletPoint(
                         title: 'Native Android App:',
                         description:
-                            'Bundles the complete audio file directly inside the application package (~27 MB). Once installed, it operates fully offline without an internet connection, integrating background audio services, lock-screen controls, and system notification controls.',
+                            'Bundles the complete audio file directly inside the application package (~23 MB). Once installed, it operates fully offline without an internet connection, integrating background audio services, lock-screen controls, and system notification controls.',
                       ),
                     ],
                   ),

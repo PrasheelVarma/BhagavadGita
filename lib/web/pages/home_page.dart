@@ -372,7 +372,7 @@ class _ListeningOptionsSection extends StatelessWidget {
       title: 'Android Native Experience',
       subtitle: 'Self-contained standalone playback with full system media integration.',
       points: const [
-        'Audio is bundled inside the APK (~27 MB)—plays completely offline.',
+        'Audio is bundled inside the APK (~23 MB)—plays completely offline.',
         'Runs in the background when the app is minimized or other apps are in use.',
         'Lock-screen and notification controls displaying album artwork.',
         'Manages system audio focus: pauses automatically when headphones disconnect.',
