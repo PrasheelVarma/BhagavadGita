@@ -17,7 +17,7 @@ class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.onOpenPlayer});
 
   static const String _androidReleaseUrl =
-      'https://github.com/PrasheelVarma/BhagavadGita/releases/tag/v1.0-android';
+      'https://github.com/PrasheelVarma/BhagavadGita/releases/latest';
 
   @override
   Widget build(BuildContext context) {
@@ -377,7 +377,7 @@ class _ListeningOptionsSection extends StatelessWidget {
         'Lock-screen and notification controls displaying album artwork.',
         'Manages system audio focus: pauses automatically when headphones disconnect.',
       ],
-      actionLabel: 'Download Android APK (v1.0)',
+      actionLabel: 'Download Latest Android APK',
       onAction: () => launchUrlSafely(androidReleaseUrl),
     );
   }

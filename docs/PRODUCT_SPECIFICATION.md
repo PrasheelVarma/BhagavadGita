@@ -2,7 +2,7 @@
 
 **Document Version:** 1.0.0  
 **Associated Codebase:** `PrasheelVarma/BhagavadGita`  
-**Platforms:** Android (v1.0 Native APK) & Web Application
+**Platforms:** Android (Native APK) & Web Application
 
 ---
 
@@ -19,7 +19,7 @@ The application is built to provide an uninterrupted listening experience:
 
 ## 2. Platform Comparison
 
-| Capability | Web Application (`/player`) | Native Android App (v1.0 APK) |
+| Capability | Web Application (`/player`) | Native Android App (APK) |
 |---|---|---|
 | **Installation** | Instant browser streaming (no installation) | Manual APK sideload / installation |
 | **Network Access** | Requires connection on page load | Offline; audio is bundled in the APK |
@@ -73,8 +73,8 @@ The application is built to provide an uninterrupted listening experience:
 
 ## 6. Android APK Sideloading & Installation Guide
 
-1. **Download APK:** Download `app-release.apk` from the official repository release:
-   `https://github.com/PrasheelVarma/BhagavadGita/releases/tag/v1.0-android`
+1. **Download APK:** Download `app-release.apk` (or the ABI-specific release APK) from the latest official repository release:
+   `https://github.com/PrasheelVarma/BhagavadGita/releases/latest`
 2. **Open the Package:** Tap the downloaded file from your browser downloads or file manager.
 3. **Authorize Installation:** If prompted by Android security, allow installation from this source.
 4. **Launch & Listen:** Tap *Install* to complete setup. Playback is self-contained and works completely offline.

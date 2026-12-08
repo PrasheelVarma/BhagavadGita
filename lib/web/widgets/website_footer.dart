@@ -24,7 +24,7 @@ class WebsiteFooter extends StatelessWidget {
   static const String _githubRepoUrl =
       'https://github.com/PrasheelVarma/BhagavadGita';
   static const String _androidReleaseUrl =
-      'https://github.com/PrasheelVarma/BhagavadGita/releases/tag/v1.0-android';
+      'https://github.com/PrasheelVarma/BhagavadGita/releases/latest';
   static const String _releasesUrl =
       'https://github.com/PrasheelVarma/BhagavadGita/releases';
 
@@ -207,7 +207,7 @@ class WebsiteFooter extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _FooterLink(
-          label: 'Android v1.0 (APK)',
+          label: 'Android (Latest APK)',
           onTap: () => launchUrlSafely(_androidReleaseUrl),
         ),
         const SizedBox(height: 10),
