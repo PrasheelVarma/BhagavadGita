@@ -25,7 +25,7 @@ class PlayerPage extends StatelessWidget {
     final isDesktopLandscape = screenWidth > GitaLayout.tabletBreakpoint;
 
     final playerContent = !isWide
-        ? PlayerScreen(controller: controller)
+        ? PlayerScreen(controller: controller, isMobileWeb: true)
         : Container(
             width: double.infinity,
             height: double.infinity,

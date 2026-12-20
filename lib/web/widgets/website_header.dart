@@ -27,24 +27,38 @@ class WebsiteHeader extends StatelessWidget {
     final isMobile = screenWidth < GitaLayout.mobileBreakpoint;
 
     return Container(
-      height: GitaLayout.headerHeight,
+      height: isMobile ? 64.0 : GitaLayout.headerHeight,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [GitaColors.linen, GitaColors.sandalwood],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
+        gradient: isMobile
+            ? const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  GitaColors.vermillion,
+                  GitaColors.crimson,
+                  GitaColors.saffron,
+                ],
+              )
+            : const LinearGradient(
+                colors: [GitaColors.linen, GitaColors.sandalwood],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
         border: Border(
           bottom: BorderSide(
-            color: GitaColors.antiqueGold.withValues(alpha: 0.55),
+            color: isMobile
+                ? GitaColors.gold
+                : GitaColors.antiqueGold.withValues(alpha: 0.55),
             width: 1.5,
           ),
         ),
         boxShadow: [
           BoxShadow(
-            color: GitaColors.darkBg.withValues(alpha: 0.05),
+            color: isMobile
+                ? GitaColors.vermillion.withValues(alpha: 0.35)
+                : GitaColors.darkBg.withValues(alpha: 0.05),
             blurRadius: 10,
-            offset: const Offset(0, 2),
+            offset: Offset(0, isMobile ? 3 : 2),
           ),
         ],
       ),
@@ -56,7 +70,7 @@ class WebsiteHeader extends StatelessWidget {
             child: Row(
               children: [
                 // Brand
-                _buildLogo(),
+                _buildLogo(isMobile: isMobile),
                 const Spacer(),
                 // Navigation
                 if (isMobile)
@@ -71,7 +85,8 @@ class WebsiteHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildLogo() {
+  Widget _buildLogo({required bool isMobile}) {
+    final logoSize = isMobile ? 38.0 : 44.0;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
@@ -80,45 +95,60 @@ class WebsiteHeader extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: logoSize,
+              height: logoSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: GitaColors.crimson,
+                color: isMobile
+                    ? GitaColors.vermillion.withValues(alpha: 0.55)
+                    : GitaColors.crimson,
                 border: Border.all(
-                  color: GitaColors.antiqueGold.withValues(alpha: 0.75),
+                  color: isMobile
+                      ? GitaColors.gold.withValues(alpha: 0.85)
+                      : GitaColors.antiqueGold.withValues(alpha: 0.75),
                   width: 1.4,
                 ),
               ),
-              padding: const EdgeInsets.all(4),
+              padding: EdgeInsets.all(isMobile ? 3 : 4),
               child: Image.asset(
                 'assets/img2.png',
                 fit: BoxFit.contain,
                 filterQuality: FilterQuality.medium,
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: isMobile ? 10 : 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                Text(
                   'Bhagavad Gita',
                   style: TextStyle(
                     fontFamily: GitaTextStyles.displayFont,
                     fontFamilyFallback: GitaTextStyles.displayFallback,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: GitaColors.crimson,
-                    letterSpacing: 0.2,
+                    fontSize: isMobile ? 19 : 20,
+                    fontWeight: isMobile ? FontWeight.w800 : FontWeight.w700,
+                    color: isMobile ? Colors.white : GitaColors.crimson,
+                    letterSpacing: isMobile ? 0.5 : 0.2,
+                    shadows: isMobile
+                        ? const [
+                            Shadow(
+                              color: Colors.black38,
+                              blurRadius: 6,
+                              offset: Offset(0, 2),
+                            ),
+                          ]
+                        : null,
                   ),
                 ),
                 Text(
                   'Telugu • Sri Ghantasala',
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: isMobile ? 11.5 : 12.5,
                     fontWeight: FontWeight.w500,
-                    color: GitaColors.textLight.withValues(alpha: 0.9),
+                    color: isMobile
+                        ? Colors.white.withValues(alpha: 0.9)
+                        : GitaColors.textLight.withValues(alpha: 0.9),
                     letterSpacing: 0.2,
                   ),
                 ),
@@ -164,8 +194,8 @@ class WebsiteHeader extends StatelessWidget {
 
   Widget _buildMobileMenu(BuildContext context) {
     return PopupMenuButton<String>(
-      icon: const Icon(Icons.menu_rounded, color: GitaColors.textDark, size: 24),
-      offset: const Offset(0, GitaLayout.headerHeight - 8),
+      icon: const Icon(Icons.menu_rounded, color: Colors.white, size: 26),
+      offset: const Offset(0, 56),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
         side: BorderSide(

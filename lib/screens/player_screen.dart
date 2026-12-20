@@ -8,11 +8,13 @@ import '../services/audio_player_controller.dart';
 class PlayerScreen extends StatefulWidget {
   final AudioPlayerController controller;
   final bool isWebLandscape;
+  final bool isMobileWeb;
 
   const PlayerScreen({
     super.key,
     required this.controller,
     this.isWebLandscape = false,
+    this.isMobileWeb = false,
   });
 
   @override
@@ -74,8 +76,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Desktop web landscape hides the redundant inner AppBar since WebsiteHeader provides it.
-      appBar: widget.isWebLandscape
+      // Desktop web landscape and mobile web hide the redundant inner AppBar since WebsiteHeader provides it.
+      appBar: (widget.isWebLandscape || widget.isMobileWeb)
           ? null
           : kIsWeb
           // Web: Use standard AppBar with proper height constraints.
@@ -212,12 +214,15 @@ class _PlayerScreenState extends State<PlayerScreen> {
                         final isCompact = availableHeight < 680;
                         final isVeryCompact = availableHeight < 560;
 
-                        // Responsively scale the chakra artwork so controls always fit comfortably
-                        final chakraSize = isVeryCompact
-                            ? 150.0
-                            : isCompact
-                                ? (availableHeight * 0.28).clamp(160.0, 220.0)
-                                : 260.0;
+                        // Responsively scale the chakra artwork so controls always fit comfortably.
+                        // On mobile web, reclaiming the duplicate header height lets the artwork breathe.
+                        final chakraSize = widget.isMobileWeb
+                            ? (availableHeight * 0.36).clamp(185.0, 270.0)
+                            : isVeryCompact
+                                ? 150.0
+                                : isCompact
+                                    ? (availableHeight * 0.28).clamp(160.0, 220.0)
+                                    : 260.0;
 
                         final vSpacing = isVeryCompact
                             ? 4.0
