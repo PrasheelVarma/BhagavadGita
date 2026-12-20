@@ -29,36 +29,26 @@ class WebsiteHeader extends StatelessWidget {
     return Container(
       height: isMobile ? 64.0 : GitaLayout.headerHeight,
       decoration: BoxDecoration(
-        gradient: isMobile
-            ? const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  GitaColors.vermillion,
-                  GitaColors.crimson,
-                  GitaColors.saffron,
-                ],
-              )
-            : const LinearGradient(
-                colors: [GitaColors.linen, GitaColors.sandalwood],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-        border: Border(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            GitaColors.vermillion,
+            GitaColors.crimson,
+            GitaColors.saffron,
+          ],
+        ),
+        border: const Border(
           bottom: BorderSide(
-            color: isMobile
-                ? GitaColors.gold
-                : GitaColors.antiqueGold.withValues(alpha: 0.55),
+            color: GitaColors.gold,
             width: 1.5,
           ),
         ),
         boxShadow: [
           BoxShadow(
-            color: isMobile
-                ? GitaColors.vermillion.withValues(alpha: 0.35)
-                : GitaColors.darkBg.withValues(alpha: 0.05),
+            color: GitaColors.vermillion.withValues(alpha: 0.35),
             blurRadius: 10,
-            offset: Offset(0, isMobile ? 3 : 2),
+            offset: const Offset(0, 3),
           ),
         ],
       ),
@@ -99,13 +89,9 @@ class WebsiteHeader extends StatelessWidget {
               height: logoSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isMobile
-                    ? GitaColors.vermillion.withValues(alpha: 0.55)
-                    : GitaColors.crimson,
+                color: GitaColors.vermillion.withValues(alpha: 0.55),
                 border: Border.all(
-                  color: isMobile
-                      ? GitaColors.gold.withValues(alpha: 0.85)
-                      : GitaColors.antiqueGold.withValues(alpha: 0.75),
+                  color: GitaColors.gold.withValues(alpha: 0.85),
                   width: 1.4,
                 ),
               ),
@@ -127,18 +113,16 @@ class WebsiteHeader extends StatelessWidget {
                     fontFamily: GitaTextStyles.displayFont,
                     fontFamilyFallback: GitaTextStyles.displayFallback,
                     fontSize: isMobile ? 19 : 20,
-                    fontWeight: isMobile ? FontWeight.w800 : FontWeight.w700,
-                    color: isMobile ? Colors.white : GitaColors.crimson,
-                    letterSpacing: isMobile ? 0.5 : 0.2,
-                    shadows: isMobile
-                        ? const [
-                            Shadow(
-                              color: Colors.black38,
-                              blurRadius: 6,
-                              offset: Offset(0, 2),
-                            ),
-                          ]
-                        : null,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                    letterSpacing: 0.5,
+                    shadows: const [
+                      Shadow(
+                        color: Colors.black38,
+                        blurRadius: 6,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
                   ),
                 ),
                 Text(
@@ -146,9 +130,7 @@ class WebsiteHeader extends StatelessWidget {
                   style: TextStyle(
                     fontSize: isMobile ? 11.5 : 12.5,
                     fontWeight: FontWeight.w500,
-                    color: isMobile
-                        ? Colors.white.withValues(alpha: 0.9)
-                        : GitaColors.textLight.withValues(alpha: 0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     letterSpacing: 0.2,
                   ),
                 ),
@@ -289,10 +271,10 @@ class _NavLinkState extends State<_NavLink> {
                     widget.label,
                     style: GitaTextStyles.navLink.copyWith(
                       color: widget.isActive
-                          ? GitaColors.crimson
+                          ? GitaColors.gold
                           : _isHovered
-                              ? GitaColors.crimson
-                              : GitaColors.textDark,
+                              ? Colors.white
+                              : Colors.white.withValues(alpha: 0.88),
                       fontWeight: widget.isActive ? FontWeight.w700 : FontWeight.w500,
                     ),
                   ),
@@ -301,7 +283,7 @@ class _NavLinkState extends State<_NavLink> {
                     const Icon(
                       Icons.graphic_eq_rounded,
                       size: 16,
-                      color: GitaColors.crimson,
+                      color: GitaColors.gold,
                     ),
                   ],
                 ],
@@ -313,7 +295,7 @@ class _NavLinkState extends State<_NavLink> {
                 height: 2,
                 width: showUnderline ? 22 : 0,
                 decoration: BoxDecoration(
-                  color: GitaColors.crimson,
+                  color: GitaColors.gold,
                   borderRadius: BorderRadius.circular(1),
                 ),
               ),
